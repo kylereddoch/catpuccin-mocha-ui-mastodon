@@ -1,3 +1,10 @@
+### 2.1.2 2026-05-27
+
+- Fixed GlitchSoc content warning label spacing so warning text no longer sits flush against the left edge.
+- Added 16px inner spacing for content warning text and the right side of the content warning card while preserving the existing GlitchSoc status gutter math.
+- Switched content warning label color from the static purple token to the active Catppuccin accent color.
+- Rebuilt the configurable userstyles and fixed theme exports so the content warning updates are consistent across all flavors, accents, and layout targets.
+
 ### 2.1.1 2026-05-12
 
 - Adjusted GlitchSoc spacing for `more-from-author` blocks so linked follow-up cards have proper left-side padding.

@@ -5781,6 +5781,11 @@ button.optional.copyable.icon-button {
   color: var(--catppuccin-accent-ink) !important;
 }
 
+.layout-multiple-columns .content-warning,
+.layout-single-column .content-warning {
+  color: var(--catppuccin-accent-ink) !important;
+}
+
 .layout-multiple-columns .hashtag-bar a,
 .layout-multiple-columns .column-header__title,
 .layout-multiple-columns .column-header__title a,
@@ -6102,13 +6107,24 @@ button.optional.copyable.icon-button {
 .layout-multiple-columns .status:not(.status--in-thread) > .status-card,
 .layout-multiple-columns .status:not(.status--in-thread) > .collection-preview,
 .layout-multiple-columns .status:not(.status--in-thread) > .hashtag-bar,
-.layout-multiple-columns .status:not(.status--in-thread) > .content-warning,
 .layout-multiple-columns .status:not(.status--in-thread) > .filter-warning,
 .layout-multiple-columns .status:not(.status--in-thread) > .status__quote {
   margin-inline-start: var(--catppuccin-glitch-status-gutter) !important;
   padding-left: 0 !important;
   padding-right: 0 !important;
   width: calc(100% - var(--catppuccin-glitch-status-gutter)) !important;
+}
+
+.layout-multiple-columns .status:not(.status--in-thread) > .content-warning {
+  box-sizing: border-box;
+  margin-inline-start: var(--catppuccin-glitch-status-gutter) !important;
+  padding-left: 0 !important;
+  padding-right: 16px !important;
+  width: calc(100% - var(--catppuccin-glitch-status-gutter)) !important;
+}
+
+.layout-multiple-columns .status:not(.status--in-thread) > .content-warning p {
+  padding-inline-start: 16px;
 }
 
 .layout-multiple-columns .status:not(.status--in-thread) > .more-from-author {
@@ -6142,13 +6158,24 @@ button.optional.copyable.icon-button {
 .layout-multiple-columns .status--in-thread > .status-card,
 .layout-multiple-columns .status--in-thread > .collection-preview,
 .layout-multiple-columns .status--in-thread > .hashtag-bar,
-.layout-multiple-columns .status--in-thread > .content-warning,
 .layout-multiple-columns .status--in-thread > .filter-warning,
 .layout-multiple-columns .status--in-thread > .status__quote {
   margin-inline-start: var(--catppuccin-glitch-thread-margin) !important;
   padding-left: 0 !important;
   padding-right: 0 !important;
   width: calc(100% - var(--catppuccin-glitch-thread-margin)) !important;
+}
+
+.layout-multiple-columns .status--in-thread > .content-warning {
+  box-sizing: border-box;
+  margin-inline-start: var(--catppuccin-glitch-thread-margin) !important;
+  padding-left: 0 !important;
+  padding-right: 16px !important;
+  width: calc(100% - var(--catppuccin-glitch-thread-margin)) !important;
+}
+
+.layout-multiple-columns .status--in-thread > .content-warning p {
+  padding-inline-start: 16px;
 }
 
 .layout-multiple-columns .status--in-thread > .more-from-author {

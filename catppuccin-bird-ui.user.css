@@ -11849,6 +11849,11 @@ button.optional.copyable.icon-button {
   color: var(--catppuccin-accent-ink) !important;
 }
 
+.layout-multiple-columns .content-warning,
+.layout-single-column .content-warning {
+  color: var(--catppuccin-accent-ink) !important;
+}
+
 .layout-multiple-columns .hashtag-bar a,
 .layout-multiple-columns .column-header__title,
 .layout-multiple-columns .column-header__title a,
