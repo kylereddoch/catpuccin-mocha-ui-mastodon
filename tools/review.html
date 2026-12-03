@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="en" data-color-scheme="light" data-theme-color="indigo" data-contrast="default">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mastodon 5.0 – source CSS review fixture</title>
+<link id="upstream" rel="stylesheet">
+<link id="theme" rel="stylesheet">
+<style>
+  /* Fixture-only avatar placeholders and source disclosure. */
+  ._comp_status_header__avatar .fixture-avatar { display:grid; place-items:center; width:40px; height:40px; border-radius:50%; background:var(--color-bg-brand-base); color:var(--color-text-on-brand-base); font-weight:bold; }
+  .fixture-media { aspect-ratio:16 / 9; background:linear-gradient(135deg, var(--cpSurface0), var(--accentColor)); }
+  #shell[data-collapsed="true"] .fixture-disclosure { display:none; }
+  .fixture-disclosure { padding:16px; font-size:12px; color:var(--color-text-tertiary); }
+  .fixture-header { padding:24px; font-size:22px; font-weight:bold; }
+</style>
+<body class="app-body layout-multiple-columns">
+<div class="ui">
+  <main id="shell" class="_comp_columns_area_styles_multi_column__root" data-collapsed="true">
+    <div id="navigation" class="_comp_columns_area_styles_multi_column__navigationWrapper">
+      <nav class="_feat_navigation_panel__root" aria-label="Main" data-mode="static">
+        <header class="fixture-header">C</header>
+        <button id="collapse" class="_feat_navigation_panel_navigation_link__link" aria-label="Toggle navigation">☰</button>
+        <a class="_feat_navigation_panel_navigation_link__link" href="#home" aria-current="page">⌂ <span class="nav-label">Home</span></a>
+        <a class="_feat_navigation_panel_navigation_link__link" href="#notifications">♧ <span class="nav-label">Notifications</span></a>
+        <a class="_feat_navigation_panel_navigation_link__link" href="#explore">⌕ <span class="nav-label">Explore</span></a>
+        <button id="open-compose" class="_comp_button__base _comp_button__solid _comp_button__accent _comp_button__md">＋<span class="nav-label"> New post</span></button>
+        <div class="_feat_navigation_panel__footer"><p class="fixture-disclosure">Local source CSS fixture<br>Sample content</p></div>
+      </nav>
+    </div>
+    <div id="single-main" class="_comp_columns_area__main"></div>
+  </main>
+</div>
+<div id="composer" class="_feat_compose_trigger__composer" data-fullscreen="false" hidden>
+  <form role="dialog" aria-label="New post" class="_feat_compose__root _feat_compose_trigger__composeForm">
+    <header class="_feat_compose__header"><h2>New post</h2><button type="button" id="minimize" class="_comp_button__base _comp_button__ghost _comp_button__sm" aria-label="Minimize composer">—</button><button type="button" id="close-compose" class="_comp_button__base _comp_button__ghost _comp_button__sm" aria-label="Close composer">×</button></header>
+    <div class="_feat_compose__toolbar"><button type="button" class="_comp_button__base _comp_button__tonal _comp_button__accent _comp_button__sm">Public ▾</button><button type="button" class="_comp_button__base _comp_button__ghost _comp_button__sm">English ▾</button></div>
+    <div class="_feat_compose__textareaWrapper"><label class="_feat_compose__sensitiveWrapper"><span>CW</span><input class="_comp_form_fields_text_input__input _feat_compose__sensitive" aria-label="Content warning" placeholder="Content warning"></label><textarea class="_comp_form_fields_text_input__input _feat_compose__textarea" aria-label="Post text" placeholder="What's on your mind?"></textarea></div>
+    <footer class="_feat_compose__footer"><button type="button" class="_comp_button__base _comp_button__ghost _comp_button__sm" aria-label="Attach media">＋</button><span class="_feat_compose__counter">500</span><button class="_comp_button__base _comp_button__solid _comp_button__accent _comp_button__md" type="submit">Post</button></footer>
+  </form>
+</div>
+<div id="minimized" class="_feat_compose_trigger__composerMinimized" data-fullscreen="false" hidden><button class="_comp_button__base _comp_button__ghost _comp_button__md">Expand composer</button></div>
+<script>
+const params = new URLSearchParams(location.search);
+const fork = params.get('fork') || 'vanilla';
+const layout = params.get('layout') || 'multi';
+const flavor = params.get('flavor') || 'mocha';
+const side = params.get('side') || 'left';
+const mode = params.get('mode') || 'fixed';
+document.getElementById('upstream').href = `${fork}-upstream.css`;
+const theme = document.getElementById('theme');
+theme.href = mode === 'fixed'
+  ? `/themes/${fork === 'glitch' ? 'glitch-' : ''}${layout}-column/${flavor}/${params.get('accent') || 'default'}.css`
+  : `${fork}-${mode}-${flavor}-${side}.css`;
+const shell = document.getElementById('shell');
+const navigation = document.getElementById('navigation');
+document.body.className = `app-body layout-${layout === 'multi' ? 'multiple-columns' : 'single-column'}`;
+function updateCollapse() {
+  document.querySelectorAll('.nav-label').forEach(el => el.hidden = shell.dataset.collapsed === 'true');
+}
+function status(index, warning = false) {
+  return `<article class="_comp_status__root _comp_status__variantFeed" data-variant="feed"><header class="_comp_status_header__root"><div class="_comp_status_header__avatar"><span class="fixture-avatar">${index ? 'M' : 'K'}</span></div><div class="_comp_status_header__accountWrapper"><a class="_comp_status_header__nameLink" href="#profile">${index ? 'Mastodon community' : 'Kyle'}</a><p class="_comp_status_header__handle">@${index ? 'community' : 'kyle'}@example.social · 2m</p></div></header><div class="_comp_status__mainWrapper">${warning ? '<details class="_comp_status_quote__spoiler"><summary>Content warning — click to show</summary><p>Expanded sample content remains aligned inside the post.</p></details>' : ''}<div class="_comp_status_content__root"><div class="_comp_status_content__text"><p>${index ? 'A local sample post for checking the new layout, readable text, and your chosen accent.' : 'Catppuccin for Mastodon 5.0. Regular view and advanced web view, with matching glitch-soc support.'}</p><p><a href="#theme">#Catppuccin</a> · <a href="#mastodon">#Mastodon</a></p></div></div>${index === 0 ? '<div class="_comp_status_attachments__galleryWrapper"><div class="_comp_status__contentWarningBlur"><div class="media-gallery media-gallery--layout-1 fixture-media" style="aspect-ratio:16 / 9" aria-label="Sample media"></div></div></div>' : ''}${index === 0 ? '<blockquote class="_comp_status_quote__spoiler"><strong>Quoted sample</strong><p>A nested quote keeps native spacing and Catppuccin colors.</p></blockquote>' : ''}<div class="status__action-bar"><button class="_comp_button__base _comp_button__ghost _comp_button__sm" aria-label="Reply">↩ 2</button><button class="_comp_button__base _comp_button__ghost _comp_button__accent _comp_button__sm" aria-label="Boost">⤨ 4</button><button class="_comp_button__base _comp_button__ghost _comp_button__sm" aria-label="Favorite">♡ 8</button><button class="_comp_button__base _comp_button__ghost _comp_button__sm" aria-label="More">···</button></div></div></article>`;
+}
+function conversation() {
+  const icon = (path) => `<svg class="icon icon-icon _comp_button__icon" viewBox="0 0 24 24" aria-hidden="true"><path d="${path}"></path></svg>`;
+  const reply = icon('M20 11h-9V7l-8 6 8 6v-4h9v-4z');
+  const more = icon('M5 10a2 2 0 1 1 0 4 2 2 0 0 1 0-4m7 0a2 2 0 1 1 0 4 2 2 0 0 1 0-4m7 0a2 2 0 1 1 0 4 2 2 0 0 1 0-4');
+  const buttonClass = '_comp_button__iconOnly _comp_button__base _comp_button__sm _comp_button__neutral _comp_button__tonal';
+  return `<div class="conversation focusable muted _feat_direct_timeline__conversation" tabindex="0"><div class="conversation__avatar"><span class="fixture-avatar">M</span></div><div class="conversation__content"><p class="_feat_direct_timeline__names _comp_status_header__name">You and Example</p><div class="_comp_status_content__root"><div class="_comp_status_content__text"><p>Local sample conversation for checking the message surface and action icons.</p></div></div><div class="status__action-bar"><button class="${buttonClass}" aria-label="Reply">${reply}</button><div class="status__action-bar-dropdown"><button class="${buttonClass}" aria-label="More">${more}</button></div></div></div></div>`;
+}
+const titles = layout === 'multi' ? ['Home', 'Notifications', '#cybersec or infosec/cybersecurity/infosecurity', 'Messages'] : ['Home'];
+if (layout === 'single') {
+  shell.className = '_comp_columns_area__root';
+  shell.dataset.collapsed = 'false';
+  navigation.className = '_comp_columns_area__navigationWrapper';
+} else document.getElementById('single-main').remove();
+for (const [index, title] of titles.entries()) {
+  const column = document.createElement('section');
+  column.className = '_comp_column__root';
+  column.dataset.columnRoot = 'true';
+  column.setAttribute('aria-label', title);
+  const headerButton = (label, icon) => `<button class="_comp_button__base _comp_button__ghost _comp_button__sm _comp_button__iconOnly" aria-label="${label}">${icon}</button>`;
+  const leftButton = index === 3 ? `<div class="_comp_column_header__leftButton">${headerButton('Back', '←')}</div>` : '';
+  const rightButtons = `<div class="_comp_column_header__rightButtons">${index === 1 ? headerButton('Notification settings', '⚙') : ''}${headerButton(index === 2 ? 'Hashtag options' : 'Column options', '···')}</div>`;
+  column.innerHTML = `<header class="_comp_column_header__root"><div class="_comp_column_header__layout">${leftButton}<h1 class="_comp_column_header__title">${title}</h1>${rightButtons}</div></header>${title === 'Messages' ? conversation() : status(index) + status(index + 1, true)}`;
+  (layout === 'multi' ? shell : document.getElementById('single-main')).append(column);
+}
+const composer = document.getElementById('composer');
+const minimized = document.getElementById('minimized');
+function viewport() { composer.dataset.fullscreen = minimized.dataset.fullscreen = innerWidth < 759 || innerHeight < 500; }
+addEventListener('resize', viewport); viewport();
+document.getElementById('collapse').onclick = () => { shell.dataset.collapsed = shell.dataset.collapsed !== 'true'; updateCollapse(); };
+document.getElementById('open-compose').onclick = () => { composer.hidden = false; minimized.hidden = true; document.querySelector('textarea').focus(); };
+document.getElementById('close-compose').onclick = () => { composer.hidden = true; };
+document.getElementById('minimize').onclick = () => { composer.hidden = true; minimized.hidden = false; };
+minimized.onclick = () => { minimized.hidden = true; composer.hidden = false; };
+document.querySelector('form').onsubmit = event => event.preventDefault();
+updateCollapse();
+window.fixtureReady = Promise.all([...document.querySelectorAll('link')].map(link => link.sheet ? Promise.resolve() : new Promise((resolve, reject) => { link.onload = resolve; link.onerror = reject; })));
+</script>

@@ -1,11 +1,10 @@
-﻿/* Catppuccin Complete UI for Mastodon
+/* Catppuccin Complete UI for Mastodon
    By Kyle Reddoch
    Inspired by Bird UI 3.0.0 (365b03413a4d97d5e4b11f21821bf9aee85fbcf7)
    Fixed theme: Frappe / Lavender
    Scope: Advanced web / multi-column
 */
 
-@-moz-document regexp("^https?://[^/]+/(web($|/.*)|deck($|/.*)|home($|/.*)|@[^/?#]+.*|users/.*|public($|/.*)|explore($|/.*)|notifications($|/.*)|bookmarks($|/.*)|favourites($|/.*)|follow_requests($|/.*)|lists($|/.*)|conversations($|/.*)|tags/.*|search($|/.*)|auth/sign_in.*)$") {
 /* CSS variables */
 :root {
   /* Brand colors */
@@ -6001,4 +6000,235 @@ button.optional.copyable.icon-button {
   top: 12px;
   width: 20px;
 }
+
+/* BEGIN MASTODON 5 COMPATIBILITY */
+/* Theme version: 2.2.0 */
+:root {
+  --catppuccin-color-scheme: dark;
+  --catppuccin-secondary-strength: 80%;
+  --catppuccin-tertiary-strength: 70%;
+  --catppuccin-composer-start: 16px;
+  --catppuccin-composer-end: auto;
 }
+
+/* Mastodon 5.0 compatibility. Shared by vanilla and glitch-soc.
+   Module names follow the generateScopedName function in upstream vite.config.mts.
+   Keep this file in sync with README.md; run python3 tools/build-compat.py. */
+
+/* Override the native color scheme AND its optional theme-color variants.
+   Nested scheme boundaries (menus and dialogs) must use the selected flavor too. */
+:root,
+:root[data-color-scheme][data-theme-color],
+[data-color-scheme] {
+  color-scheme: var(--catppuccin-color-scheme, dark);
+  --base-color-bg: var(--cpBase);
+  --base-color-bg-desktop: var(--cpMantle);
+  --base-color-fg: var(--cpText);
+  --base-color-fg-on-accent: var(--catppuccin-accent-button-text);
+  --base-color-fg-accent: var(--catppuccin-accent-ink);
+  --base-color-bg-accent: var(--catppuccin-accent-button-fill);
+  --base-color-danger: var(--cpRed);
+  --base-highlight-strength: 8%;
+
+  --color-text-primary: var(--cpText);
+  --color-text-secondary: color-mix(in srgb, var(--cpText) var(--catppuccin-secondary-strength, 80%), var(--cpBase));
+  --color-text-tertiary: color-mix(in srgb, var(--cpText) var(--catppuccin-tertiary-strength, 70%), var(--cpBase));
+  --color-text-inverted: var(--cpBase);
+  --color-text-brand: var(--catppuccin-accent-ink);
+  --color-text-brand-soft: color-mix(in srgb, var(--cpText), var(--catppuccin-accent-ink));
+  --color-text-on-brand-base: var(--catppuccin-accent-button-text);
+  --color-text-brand-on-inverted: var(--cpBase);
+  --color-text-on-overlay: #ffffff;
+  --color-text-error: var(--cpRed);
+  --color-text-on-error-base: var(--cpBase);
+  /* Mixing utility colors with Text keeps Latte warning/success labels legible. */
+  --color-text-warning: color-mix(in srgb, var(--cpPeach) 50%, var(--cpText));
+  --color-text-on-warning-base: var(--cpBase);
+  --color-text-success: color-mix(in srgb, var(--cpGreen) 50%, var(--cpText));
+  --color-text-on-success-base: var(--cpBase);
+  --color-text-disabled: var(--cpOverlay0);
+  --color-text-on-disabled: var(--cpText);
+  --color-text-bookmark-highlight: var(--cpRed);
+  --color-text-favourite-highlight: var(--cpYellow);
+  --color-text-on-media: #ffffff;
+  --color-text-status-links: var(--catppuccin-accent-ink);
+
+  --color-bg-primary: var(--cpBase);
+  --color-bg-desktop: var(--cpMantle);
+  --color-bg-highlight: rgba(var(--accentColorRgb), 0.08);
+  --color-bg-highlight-solid: color-mix(in srgb, var(--cpBase), var(--accentColor) 8%);
+  --color-bg-secondary: var(--surfaceMud);
+  --color-bg-tertiary: var(--cpSurface0);
+  --color-bg-inverted: var(--cpText);
+  --color-bg-overlay: var(--modalOverlay);
+  --color-bg-disabled: var(--cpSurface1);
+  /* Media overlays retain white text against black in every flavor. */
+  --color-bg-media-base: #000000;
+  --color-bg-media: rgb(0 0 0 / 65%);
+  --color-bg-brand-base: var(--catppuccin-accent-button-fill);
+  --color-bg-brand-base-hover: var(--catppuccin-accent-button-fill-hover);
+  --color-bg-brand-soft: rgba(var(--accentColorRgb), 0.14);
+  --color-bg-brand-softest: rgba(var(--accentColorRgb), 0.08);
+  --color-bg-error-base: var(--cpRed);
+  --color-bg-error-base-hover: color-mix(in srgb, var(--cpRed) 90%, var(--cpBase));
+  --color-bg-error-soft: color-mix(in srgb, var(--cpBase), var(--cpRed) 18%);
+  --color-bg-error-softest: color-mix(in srgb, var(--cpBase), var(--cpRed) 8%);
+  --color-bg-warning-base: var(--color-text-warning);
+  --color-bg-warning-soft: color-mix(in srgb, var(--cpBase), var(--cpPeach) 18%);
+  --color-bg-warning-softest: color-mix(in srgb, var(--cpBase), var(--cpPeach) 8%);
+  --color-bg-success-base: var(--color-text-success);
+  --color-bg-success-soft: color-mix(in srgb, var(--cpBase), var(--cpGreen) 18%);
+  --color-bg-success-softest: color-mix(in srgb, var(--cpBase), var(--cpGreen) 8%);
+
+  --color-border-primary: var(--cpSurface2);
+  --color-border-column: var(--cpSurface1);
+  --color-border-strong: var(--cpText);
+  --color-border-input: color-mix(in srgb, var(--cpText) 70%, var(--cpBase));
+  --color-border-brand: var(--catppuccin-accent-ink);
+  --color-border-brand-soft: var(--cpSurface1);
+  --color-border-error: var(--cpRed);
+  --color-border-error-soft: color-mix(in srgb, var(--cpRed) 50%, transparent);
+  --color-border-warning-soft: color-mix(in srgb, var(--cpPeach) 50%, transparent);
+  --color-border-success-soft: color-mix(in srgb, var(--cpGreen) 50%, transparent);
+  --color-shadow-primary: rgba(var(--cpCrustRgb), 0.35);
+
+  --color-graph-primary-stroke: var(--catppuccin-accent-ink);
+  --color-graph-primary-fill: var(--color-bg-brand-softest);
+  --color-graph-warning-stroke: var(--cpPeach);
+  --color-graph-warning-fill: var(--color-bg-warning-softest);
+  --color-graph-disabled-stroke: var(--cpOverlay0);
+  --color-graph-disabled-fill: var(--cpSurface1);
+  --rich-text-container-color: var(--cpSurface0);
+  --rich-text-text-color: var(--cpPink);
+  --rich-text-decorations-color: var(--cpSurface2);
+}
+
+/* Native high-contrast preferences must survive the palette replacement. */
+:root[data-color-scheme][data-theme-color][data-contrast='high'],
+:root[data-contrast='high'],
+[data-color-scheme][data-contrast='high'],
+[data-contrast='high'] [data-color-scheme] {
+  --color-text-secondary: var(--cpText);
+  --color-text-tertiary: var(--cpText);
+  --color-border-primary: color-mix(in srgb, var(--cpText) 60%, var(--cpBase));
+  --color-border-column: var(--color-border-primary);
+  --color-border-input: var(--cpText);
+}
+
+/* The 5.0 shell replaces columns-area__panels and the old composer drawer. */
+body:has(._comp_columns_area__root, ._comp_columns_area_styles_multi_column__root) {
+  background-color: var(--color-bg-desktop);
+  color: var(--color-text-primary);
+  --main-navigation-width: var(--width-side-panel);
+}
+
+.layout-single-column ._comp_columns_area__root {
+  --main-column-max-width: var(--width-main-panel, 600px);
+}
+
+/* Advanced web: keep the native collapsed sidebar and independent horizontal
+   scrolling. Only the timeline columns use the user's column-width setting. */
+.layout-multiple-columns ._comp_columns_area_styles_multi_column__root {
+  min-width: 0;
+  min-height: 0;
+}
+
+.layout-multiple-columns ._comp_column__root {
+  flex: 0 0 var(--width-column);
+  width: var(--width-column);
+  min-width: var(--width-column);
+  max-width: var(--width-column);
+}
+
+/* Fullscreen composers keep native viewport/keyboard handling on small screens.
+   5.0 uses an on-demand composer; CSS cannot restore a permanently pinned one. */
+@media (min-width: 760px) {
+  ._feat_compose_trigger__composer[data-fullscreen='false'] {
+    width: min(var(--catppuccin-compose-width), calc(100vw - 32px));
+    max-width: none;
+    inset-inline-start: var(--catppuccin-composer-start, 16px);
+    inset-inline-end: var(--catppuccin-composer-end, auto);
+    inset-block-end: 16px;
+    transform: none;
+  }
+
+  ._feat_compose_trigger__composerMinimized[data-fullscreen='false'] {
+    inset-inline-start: var(--catppuccin-composer-start, 16px);
+    inset-inline-end: var(--catppuccin-composer-end, auto);
+  }
+
+  /* Advanced view only: reserve more writing room while retaining natural
+     growth, the native scrolling text/attachment area, and visible controls.
+     270px matches Mastodon 5's default minimum. */
+  .layout-multiple-columns ._feat_compose_trigger__composer[data-fullscreen='false']
+    ._feat_compose_trigger__composeForm {
+    min-height: min(var(--catppuccin-compose-height, 270px), calc(100dvh - 32px));
+    max-height: calc(100dvh - 32px);
+  }
+}
+
+._feat_compose__root:not(._feat_compose__background) {
+  background: linear-gradient(var(--composeFill), var(--composeFill)), var(--cpBase);
+}
+
+._feat_compose__textarea,
+._feat_compose__sensitive {
+  color: var(--color-text-primary);
+  caret-color: var(--catppuccin-accent-ink);
+}
+
+._comp_column_header__root::before {
+  background: var(--active-header-radial-gradient);
+}
+
+._comp_column_header__rootScrolledDown {
+  box-shadow: var(--active-header-box-shadow);
+}
+
+/* Long hashtag titles can consume the empty leading grid track completely.
+   Reserve an outer gutter and a title-to-button gap without shifting short
+   centered titles or doubling the native button-container padding. */
+._comp_column_header__layout {
+  padding-inline: var(--space-2);
+}
+
+._comp_column_header__title {
+  box-sizing: border-box;
+  padding-inline: var(--space-2);
+}
+
+._comp_column_header__leftButton,
+._comp_column_header__rightButtons {
+  padding-inline: 0;
+}
+
+/* 4.x Bird UI adds an avatar-sized physical margin to these shared classes.
+   The 5.0 mainWrapper already supplies the appropriate gutter for each status
+   variant (feed, thread, page, quote), including RTL. */
+._comp_status__root :is(.media-gallery, .video-player, .audio-player) {
+  margin-inline: 0;
+}
+
+/* Legacy action bars hide SVG paths in order to substitute Bird UI icons.
+   New module-based buttons use Phosphor SVGs, including Messages Reply/More. */
+:is(.layout-single-column, .layout-multiple-columns)
+  ._comp_button__base ._comp_button__icon path {
+  display: revert;
+}
+
+/* Keep Messages readable without Mastodon 5's repeating masked decoration. */
+._feat_direct_timeline__conversation {
+  background-color: var(--color-bg-primary);
+}
+
+._feat_direct_timeline__conversation::before {
+  display: none;
+}
+
+/* Module-based status text, quotes, CW controls and navigation now consume the
+   semantic tokens above. Do not reapply the 4.x glitch status gutter to them. */
+._comp_status_content__text a,
+._comp_status_handled_link__hashtag {
+  color: var(--catppuccin-accent-ink);
+}
+/* END MASTODON 5 COMPATIBILITY */

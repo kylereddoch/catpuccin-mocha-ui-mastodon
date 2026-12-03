@@ -1,2 +1,7 @@
 scripts/
 themes-debug/
+node_modules/
+output/
+.playwright-cli/
+__pycache__/
+docs/

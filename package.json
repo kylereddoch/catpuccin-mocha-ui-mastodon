@@ -1,0 +1,17 @@
+{
+  "name": "catppuccin-complete-ui-mastodon",
+  "private": true,
+  "version": "2.2.0",
+  "scripts": {
+    "build": "python3 tools/build-compat.py",
+    "check": "python3 tools/build-compat.py --check && node tools/check-css.cjs",
+    "preview:upstream": "node tools/preview-upstream.cjs"
+  },
+  "devDependencies": {
+    "postcss": "8.5.34",
+    "postcss-modules": "9.1.4",
+    "sass": "1.108.2",
+    "stylus": "0.64.0",
+    "usercss-meta": "0.12.0"
+  }
+}
